@@ -1,0 +1,8 @@
+# Add these patterns to the existing root .gitignore; do not overwrite it blindly.
+.env
+.env.*
+!.env.example
+!.env.template
+node_modules/
+dist/
+coverage/

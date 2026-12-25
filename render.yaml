@@ -1,0 +1,19 @@
+# Render Blueprint starter.
+# Confirm commands, paths and variable names against the real apps/api package.
+services:
+  - type: web
+    name: umoja-community-api
+    runtime: node
+    rootDir: apps/api
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ENABLED_MODULES
+        value: ""
+      # Add your actual MongoDB variable name and JWT secret variable names
+      # in the Render dashboard. Set secret values there; never commit them.
+      - key: WEB_URL
+        sync: false
